@@ -1,0 +1,14 @@
+
+import * as zod from "zod"
+export  const loginSchema= zod.object({
+
+
+    email:zod.string().nonempty('Email is required')
+    .regex(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/ , 'Invalid Email') ,
+
+    password:zod.string().nonempty('Password is required')
+    .regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/ , 'Password at least 8 characters, contain at least one of (lowercase, uppercase, digit,  special character)')  ,
+
+
+
+  })

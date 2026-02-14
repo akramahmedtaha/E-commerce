@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Navbar from "./_component/Navbar/Navbar";
+import Footer from "./_component/Footer/Footer";
+import { Toaster } from "react-hot-toast";
+import NextAuthProvider from "./providers/nextauthProvider";
+import { icon } from "../../node_modules/@fortawesome/fontawesome-free/css/all.min.css";
+import Providers from "./providers/react-query-provider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,9 +31,16 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased container`}
       >
-        {children}
+        <Providers>
+          <NextAuthProvider>
+            <Toaster />
+            <Navbar />
+            <div className=" container mx-auto max-w-7xl">{children}</div>
+            <Footer />
+          </NextAuthProvider>
+        </Providers>
       </body>
     </html>
   );
